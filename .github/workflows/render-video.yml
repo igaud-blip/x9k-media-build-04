@@ -7,6 +7,11 @@ on:
         description: 'Project folder to render'
         required: true
         default: 'deep-dive-demo'
+  schedule:
+    - cron: '0 6 * * *'
+
+permissions:
+  contents: write
 
 jobs:
   render:
@@ -18,29 +23,44 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: '${{ github.event.inputs.project_dir || ''deep-dive-demo'' }}/package.json'
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
-      - name: Install system dependencies
+      - name: Cache Playwright Browsers
+        uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-v1
+
+      - name: Install System & Python Dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          pip install kokoro-onnx onnxruntime soundfile numpy playwright
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            playwright install chromium
+          fi
 
-      - name: Install Python & Playwright dependencies
-        run: |
-          pip install kokoro-onnx soundfile numpy playwright
-          playwright install chromium
+      - name: Install Node Dependencies
+        working-directory: ${{ github.event.inputs.project_dir || 'deep-dive-demo' }}
+        run: npm install --no-audit --no-fund
 
-      - name: Generate Voice & Mix
-        working-directory: ${{ github.event.inputs.project_dir }}
+      - name: Generate Voice, Master (Punchy/Crisp) & Mix
+        working-directory: ${{ github.event.inputs.project_dir || 'deep-dive-demo' }}
         run: |
           python ../scripts/voice.py .
+          ffmpeg -y -i data/narration.wav -af "highpass=f=80,equalizer=f=140:t=q:w=1.2:g=3,equalizer=f=350:t=q:w=1.5:g=-2,equalizer=f=3200:t=q:w=1.2:g=3.5,equalizer=f=8000:t=q:w=1.0:g=2,acompressor=threshold=-18dB:ratio=3:attack=5:release=60:makeup=3,loudnorm=I=-14:TP=-1.5:LRA=7" data/narration_m.wav
+          mv data/narration_m.wav data/narration.wav
           python tools/mix.py .
 
       - name: Render 3D Video (Safe CPU Mode)
-        working-directory: ${{ github.event.inputs.project_dir }}
+        working-directory: ${{ github.event.inputs.project_dir || 'deep-dive-demo' }}
         env:
           SOFTWARE_GL: "1"
           QS: "&res=0.6&aa=0&shadow=1024"
@@ -49,8 +69,9 @@ jobs:
           node tools/capture.mjs video renders/output.mp4
           ffmpeg -y -i renders/output.mp4 -i data/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 160k -shortest renders/final_short.mp4
 
-      - name: Upload Final MP4
-        uses: actions/upload-artifact@v4
+      - name: Upload to GitHub Releases CDN
+        uses: softprops/action-gh-release@v2
         with:
-          name: final-short-mp4
-          path: ${{ github.event.inputs.project_dir }}/renders/final_short.mp4
+          tag_name: video-${{ github.run_number }}
+          name: Short Video #${{ github.run_number }}
+          files: ${{ github.event.inputs.project_dir || 'deep-dive-demo' }}/renders/final_short.mp4
