@@ -46,7 +46,7 @@ jobs:
 
       - name: Install Node Dependencies
         working-directory: ${{ github.event.inputs.project_dir || 'deep-dive-demo' }}
-        run: npm install --no-audit --no-fund
+        run: if [ -f package.json ]; then npm install --no-audit --no-fund; fi
 
       - name: Generate Voice, Master (Punchy/Crisp) & Mix
         working-directory: ${{ github.event.inputs.project_dir || 'deep-dive-demo' }}
