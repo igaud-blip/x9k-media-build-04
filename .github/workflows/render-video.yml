@@ -58,6 +58,11 @@ jobs:
         working-directory: ${{ github.event.inputs.project_dir || 'inside-out-demo' }}
         run: if [ -f package.json ]; then npm install --no-audit --no-fund; fi
 
+      - name: Generate Next Viral Topic & Custom Scenes (MASTER_PROMPT)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/next_topic.py
+
       - name: Generate Voice, Master (Punchy/Crisp) & Mix
         working-directory: ${{ github.event.inputs.project_dir || 'inside-out-demo' }}
         run: |
