@@ -1,26 +1,17 @@
 {
-  "title": "What If You Swallow Gum?",
+  "title": "What Happens If You Don't Sleep For 72 Hours?",
   "voice": "am_michael",
-  "speed": 1.0,
-  "lead": 0.4,
-  "outro": 0.9,
-  "gap": 0.28,
   "music": "bed",
-  "sources": [
-    "Mayo Clinic, 'Is it true that gum stays in your stomach for seven years if you swallow it?' (gum base is not digested; it passes through, usually within days)",
-    "Milov et al., Pediatrics 1998, 'Chewing gum bezoars of the gastrointestinal tract' (large amounts swallowed often, mostly by children, can cause blockages)"
-  ],
   "lines": [
-    { "text": "What happens if you swallow your gum?", "caps": "WHAT *HAPPENS | IF YOU *SWALLOW | YOUR *GUM?" },
-    { "text": "Well, it slides down your throat and lands right in your stomach,", "caps": "WELL, IT *SLIDES | DOWN YOUR *THROAT | RIGHT IN YOUR *STOMACH" },
-    { "text": "where strong acid gets to work on it.", "caps": "WHERE STRONG *ACID | GETS TO *WORK" },
-    { "text": "The sugar and flavor dissolve pretty quickly, but the gum base is a different story.", "caps": "SUGAR *DISSOLVES | BUT THE *BASE | IS *DIFFERENT" },
-    { "text": "It's a rubbery polymer, and your body simply can't break it down.", "caps": "RUBBERY *POLYMER | YOUR BODY *CAN'T | BREAK IT *DOWN" },
-    { "text": "So does it stay there for seven years? Nope, that's a total myth.", "caps": "STAY 7 *YEARS? | *NOPE | TOTAL *MYTH" },
-    { "text": "Your gut just keeps pushing it along,", "caps": "YOUR *GUT | KEEPS IT *MOVING" },
-    { "text": "and within a few days, it's out of your system.", "caps": "A FEW *DAYS | IT'S *OUT" },
-    { "text": "But if you swallow a lot of gum all at once,", "caps": "BUT *IF... | SWALLOW A *LOT | ALL AT *ONCE" },
-    { "text": "it can clump together and actually block your gut.", "caps": "IT CAN *CLUMP | AND *BLOCK | YOUR *GUT" },
-    { "text": "So maybe, just spit it out.", "caps": "SO *MAYBE... | SPIT IT *OUT" }
+    {"text": "Seventy-two hours without sleep breaks your mind.", "cap": "NO *SLEEP?"},
+    {"text": "Inside your brain control room, total chaos begins.", "cap": "*TOTAL *CHAOS."},
+    {"text": "Joy and Sadness faint at the console.", "cap": "*JOY *FAINTS."},
+    {"text": "Fear takes over, but he starts glitching hard.", "cap": "*FEAR *GLITCHES."},
+    {"text": "Your memory files are thrown out the window.", "cap": "*MEMORY *GONE."},
+    {"text": "Then the visual hallucinations start creeping in.", "cap": "*HALLUCINATIONS."},
+    {"text": "You see shadow monsters in broad daylight.", "cap": "*MONSTERS."},
+    {"text": "Your body shuts down its immune system.", "cap": "*BODY *SHUTDOWN."},
+    {"text": "One more day and your brain starts eating itself.", "cap": "*EATING *ITSELF."},
+    {"text": "Go to sleep right now.", "cap": "*GO *SLEEP."}
   ]
 }
