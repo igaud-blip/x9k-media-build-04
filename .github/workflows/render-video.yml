@@ -1,0 +1,56 @@
+name: Render Deep Dive 3D Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: 'Project folder to render'
+        required: true
+        default: 'deep-dive-demo'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+
+      - name: Install Python & Playwright dependencies
+        run: |
+          pip install kokoro-onnx soundfile numpy playwright
+          playwright install chromium
+
+      - name: Generate Voice & Mix
+        working-directory: ${{ github.event.inputs.project_dir }}
+        run: |
+          python ../scripts/voice.py .
+          python tools/mix.py .
+
+      - name: Render 3D Video (Safe CPU Mode)
+        working-directory: ${{ github.event.inputs.project_dir }}
+        env:
+          SOFTWARE_GL: "1"
+          QS: "&res=0.6&aa=0&shadow=1024"
+          FPS: "24"
+        run: |
+          node tools/capture.mjs video renders/output.mp4
+          ffmpeg -y -i renders/output.mp4 -i data/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 160k -shortest renders/final_short.mp4
+
+      - name: Upload Final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-short-mp4
+          path: ${{ github.event.inputs.project_dir }}/renders/final_short.mp4
