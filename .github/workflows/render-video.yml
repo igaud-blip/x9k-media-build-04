@@ -52,6 +52,7 @@ jobs:
         working-directory: ${{ github.event.inputs.project_dir || 'deep-dive-demo' }}
         run: |
           python ../scripts/voice.py .
+          python ../scripts/estimate.py .
           ffmpeg -y -i data/narration.wav -af "highpass=f=80,equalizer=f=140:t=q:w=1.2:g=3,equalizer=f=350:t=q:w=1.5:g=-2,equalizer=f=3200:t=q:w=1.2:g=3.5,equalizer=f=8000:t=q:w=1.0:g=2,acompressor=threshold=-18dB:ratio=3:attack=5:release=60:makeup=3,loudnorm=I=-14:TP=-1.5:LRA=7" data/narration_m.wav
           mv data/narration_m.wav data/narration.wav
           SOFTWARE_GL=1 node tools/capture.mjs cues
