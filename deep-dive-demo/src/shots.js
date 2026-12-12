@@ -30,5 +30,5 @@ export function buildShots(E) {
       }
     });
   }
-  return shots;
+  return { shots, cues: [] };
 }
