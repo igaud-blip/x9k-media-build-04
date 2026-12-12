@@ -3,13 +3,13 @@
   "voice": "am_michael",
   "music": "tension",
   "lines": [
-    {"text": "What actually happens when you swallow a piece of chewing gum?", "cap": "SWALLOWING *GUM?"},
+    {"text": "What actually happens if you swallow chewing gum?", "cap": "SWALLOW *GUM?"},
     {"text": "The myth says it stays in your stomach for seven years.", "cap": "SEVEN *YEARS?"},
-    {"text": "That is completely false.", "cap": "TOTALLY *FALSE."},
-    {"text": "Your stomach acid cannot break down the synthetic rubber base.", "cap": "INDIGESTIBLE *RUBBER."},
-    {"text": "So your digestive tract treats it like any other foreign object.", "cap": "FOREIGN *OBJECT."},
-    {"text": "Powerful muscle contractions push it straight through your system.", "cap": "MUSCLE *CONTRACTIONS."},
-    {"text": "It passes completely intact in less than forty days.", "cap": "INTACT *IN *DAYS."},
-    {"text": "Your body literally refuses to digest it.", "cap": "REFUSES *TO *DIGEST."}
+    {"text": "That is completely false.", "cap": "COMPLETELY *FALSE"},
+    {"text": "Your stomach acid cannot break down the synthetic rubber base.", "cap": "STOMACH *ACID"},
+    {"text": "So your digestive tract treats it like any other foreign object.", "cap": "FOREIGN *OBJECT"},
+    {"text": "Powerful muscle contractions push it straight through your system.", "cap": "PUSHES *THROUGH"},
+    {"text": "It passes completely intact in less than forty days.", "cap": "UNDER *40 DAYS"},
+    {"text": "Just don't swallow ten pieces at once, or it can block your gut.", "cap": "DON'T *OVERDO"}
   ]
 }
