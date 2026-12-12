@@ -35,6 +35,14 @@ jobs:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-v1
 
+      - name: Cache AI Models (Kokoro & Whisper)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.faceless-shorts
+          key: ${{ runner.os }}-ai-models-v1
+
       - name: Install System & Python Dependencies
         run: |
           sudo apt-get update
