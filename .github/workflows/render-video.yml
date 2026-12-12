@@ -82,3 +82,14 @@ jobs:
           tag_name: video-${{ github.run_number }}
           name: Short Video #${{ github.run_number }}
           files: ${{ github.event.inputs.project_dir || 'inside-out-demo' }}/renders/final_short.mp4
+      - name: Update Excel (videos_log.csv)
+        run: |
+          TOPIC=$(python -c "import json; print(json.load(open('${{ github.event.inputs.project_dir || 'inside-out-demo' }}/script.json')).get('title','Short Video'))")
+          DATE=$(date +%Y-%m-%d)
+          LINK="https://github.com/${{ github.repository }}/releases/download/video-${{ github.run_number }}/final_short.mp4"
+          echo "$DATE,\"$TOPIC\",${{ github.event.inputs.project_dir || 'inside-out-demo' }},$LINK" >> videos_log.csv
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add videos_log.csv
+          git commit -m "Log video #${{ github.run_number }} to Excel CSV" || true
+          git push || true
