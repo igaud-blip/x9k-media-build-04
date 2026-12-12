@@ -8,7 +8,9 @@ on:
         required: true
         default: 'inside-out-demo'
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '0 2 * * *'
+    - cron: '0 8 * * *'
+    - cron: '0 14 * * *'
 
 permissions:
   contents: write
