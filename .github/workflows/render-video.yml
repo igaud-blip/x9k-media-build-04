@@ -23,8 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: '${{ github.event.inputs.project_dir || ''deep-dive-demo'' }}/package.json'
 
       - uses: actions/setup-python@v5
         with:
