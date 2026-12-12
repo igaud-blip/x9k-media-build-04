@@ -1,28 +1,32 @@
 import * as THREE from 'three';
-import { cut, lines } from './core/timing.js';
+import { clamp, lerp, eo } from './core/lib.js';
+import { L, T } from './core/timing.js';
+import { camera } from './core/engine.js';
+import { Human } from './core/human.js';
+import * as SETS from './core/sets.js';
 
-export function buildShots(scene, kit) {
-  const { person, xray, organs, cam } = kit;
-  const total = lines.length;
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const cut = (i) => Math.max(0, L(i).s - 0.12);
+
+export function buildShots(E) {
+  const total = T.lines.length;
   const shots = [];
-
   for (let i = 0; i < total; i++) {
-    const start = cut(i);
-    const end = i + 1 < total ? cut(i + 1) : 999;
     const isXray = i >= 1 && i < total - 1;
     shots.push({
-      start,
-      end,
-      enter() {
-        person.visible = !isXray;
-        xray.visible = isXray;
-        if (organs && organs.lungs) organs.lungs.visible = isXray;
-        if (organs && organs.heart) organs.heart.visible = isXray;
-      },
-      update(t) {
-        const p = Math.min(1, Math.max(0, (t - start) / Math.max(0.5, end - start)));
-        cam.position.set(Math.sin(p * 1.2) * 0.4, 1.35 + p * 0.15, 2.6 - p * 0.45);
-        cam.lookAt(0, 1.25, 0);
+      id: `shot_${i}`,
+      at: cut(i),
+      note: T.lines[i].text,
+      draw(lt, d, t, blit) {
+        const p = clamp(lt / Math.max(0.5, d), 0, 1);
+        const k = eo(p);
+        const scene = isXray ? SETS.xrayLab() : SETS.sunlitRoom();
+        const h = Human({ xray: isXray, pose: 'stand' });
+        scene.add(h.root);
+        camera.position.copy(V3(lerp(-0.25, 0.25, k), 1.38, lerp(2.5, 1.9, k)));
+        camera.lookAt(0, 1.25, 0);
+        E.render(scene, camera);
+        blit();
       }
     });
   }
